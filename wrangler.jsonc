@@ -1,0 +1,24 @@
+{
+  "name": "mm2-trade-assistant",
+  "main": "src/index.js",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mm2db",
+      "database_id": "d3132383-8bc9-4a82-b699-0ab92f2471dd"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "triggers": {
+    "crons": ["0 4 * * *"]
+  },
+  "observability": { "enabled": true }
+}

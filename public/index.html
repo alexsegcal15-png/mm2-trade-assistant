@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MM2 Trade Assistant</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>MM2 Trade Assistant</h1>
+    <div id="authBox"></div>
+  </header>
+
+  <nav id="tabs">
+    <button data-tab="ia" data-locked="true">IA</button>
+    <button data-tab="trade">Trade</button>
+    <button data-tab="inventario" data-locked="true">Inventario</button>
+    <button data-tab="tradeinv" data-locked="true">Trade + Inv</button>
+  </nav>
+
+  <main>
+    <section id="tab-ia" class="tab-panel">
+      <h2>Analizar trade con IA</h2>
+      <input type="file" id="iaFile" accept="image/*" />
+      <button id="iaAnalyze">Analizar imagen</button>
+      <div id="iaResult"></div>
+    </section>
+
+    <section id="tab-trade" class="tab-panel active">
+      <h2>Simulador de trade</h2>
+      <div class="trade-columns">
+        <div class="offer" id="offerYours" data-side="yours">
+          <h3>Tu oferta</h3>
+          <div class="slots"></div>
+        </div>
+        <div class="offer" id="offerTheirs" data-side="theirs">
+          <h3>Su oferta</h3>
+          <div class="slots"></div>
+        </div>
+      </div>
+      <div id="tradeResult"></div>
+    </section>
+
+    <section id="tab-inventario" class="tab-panel">
+      <h2>Tu inventario</h2>
+      <button id="invAutoBtn">Modo automático (foto)</button>
+      <input type="file" id="invAutoFile" accept="image/*" style="display:none" />
+      <div id="invGrid" class="inv-grid"></div>
+      <button id="invAddBtn">+ Añadir arma</button>
+      <div id="invTotal"></div>
+    </section>
+
+    <section id="tab-tradeinv" class="tab-panel">
+      <h2>Trade + Inventario</h2>
+      <div class="trade-columns">
+        <div class="offer" id="offerYoursInv" data-side="yours">
+          <h3>Tu oferta</h3>
+          <div class="slots"></div>
+          <h4>Tu inventario</h4>
+          <div id="miniInventory" class="inv-grid small"></div>
+        </div>
+        <div class="offer" id="offerTheirsInv" data-side="theirs">
+          <h3>Su oferta</h3>
+          <div class="slots"></div>
+        </div>
+      </div>
+      <div id="tradeInvResult"></div>
+    </section>
+  </main>
+
+  <!-- Modal reutilizable para elegir un arma de la lista -->
+  <div id="pickerModal" class="modal hidden">
+    <div class="modal-content">
+      <input type="text" id="pickerSearch" placeholder="Buscar arma..." />
+      <div id="pickerGrid" class="inv-grid"></div>
+      <button id="pickerClose">Cerrar</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
